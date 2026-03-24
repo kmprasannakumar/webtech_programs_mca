@@ -1,0 +1,43 @@
+ Step-by-Step Commands to Set Up Express.js Multi-Page App
+1. Open Terminal and Go to Your Project Directory:
+bash
+Copy
+Edit
+cd "C:\Users\HP\Desktop\web tech"
+2. Create a New Folder for the Project:
+bash
+Copy
+Edit
+mkdir express-multipage-website
+cd express-multipage-website
+3. Initialize a Node.js Project:
+bash
+Copy
+Edit
+npm init -y
+4. Install Required Packages:
+bash
+Copy
+Edit
+npm install express ejs
+5. Create the Folder Structure:
+bash
+Copy
+Edit
+mkdir views
+mkdir public
+mkdir routes
+6. Create Files for Your App:
+bash
+Copy
+Edit
+type nul > app.js
+type nul > routes/index.js
+type nul > views/home.ejs
+type nul > views/about.ejs
+type nul > views/contact.ejs
+7. Run the Server (after adding code in app.js):
+bash
+Copy
+Edit
+node app.js

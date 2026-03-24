@@ -1,0 +1,190 @@
+Step 1: Check Your Movie Model
+Ensure your movie model has the correct fields and validation. The error you're encountering suggests that the year field is required, but wasn't provided in your request.
+
+Here’s an example of a simple movie model with required fields:
+
+js
+Copy
+Edit
+const mongoose = require('mongoose');
+
+const movieSchema = new mongoose.Schema({
+  title: {
+    type: String,
+    required: true
+  },
+  director: {
+    type: String,
+    required: true
+  },
+  year: {
+    type: Number,
+    required: true // The year field is required
+  },
+  genre: {
+    type: String,
+    required: true
+  }
+});
+
+const Movie = mongoose.model('Movie', movieSchema);
+
+module.exports = Movie;
+Ensure that your movieSchema has the year field marked as required. If this is correct, proceed to the next steps.
+
+Step 2: Ensure Your API Server Is Running
+Before testing, make sure your Express.js server is running.
+
+Open your terminal/command prompt.
+
+Navigate to your project directory:
+
+bash
+Copy
+Edit
+cd path_to_your_project
+Run the server with:
+
+bash
+Copy
+Edit
+node server.js
+This should start your server on http://localhost:3000.
+
+Step 3: Test API Endpoints with Postman
+Now, use Postman to test the following API endpoints.
+
+1. Test GET /movies — Get all movies
+Open Postman.
+
+Set the request method to GET.
+
+In the URL field, enter:
+
+bash
+Copy
+Edit
+http://localhost:3000/movies
+Click Send.
+
+You should receive a list of all movies in your database (or an empty array if none are added).
+
+2. Test POST /movies — Add a movie
+In Postman, set the request method to POST.
+
+In the URL field, enter:
+
+bash
+Copy
+Edit
+http://localhost:3000/movies
+Switch to the Body tab and select raw.
+
+From the dropdown on the right, select JSON.
+
+Add the JSON data for a movie. Here’s an example:
+
+json
+Copy
+Edit
+{
+    "title": "Inception",
+    "director": "Christopher Nolan",
+    "year": 2010,           // Ensure 'year' is included
+    "genre": "Sci-Fi"
+}
+Click Send.
+
+You should receive a response with the newly created movie object.
+
+3. Test GET /movies/:id — Get a movie by ID
+After adding a movie, you will get an id for the movie in the response from the POST /movies request.
+
+In Postman, set the request method to GET.
+
+In the URL field, enter:
+
+bash
+Copy
+Edit
+http://localhost:3000/movies/<movie_id>
+Replace <movie_id> with the actual id from the movie you added.
+
+Click Send.
+
+You should receive the details of the movie with the given ID.
+
+4. Test PUT /movies/:id — Update a movie
+In Postman, set the request method to PUT.
+
+In the URL field, enter:
+
+bash
+Copy
+Edit
+http://localhost:3000/movies/<movie_id>
+Replace <movie_id> with the ID of the movie you want to update.
+
+Switch to the Body tab and select raw.
+
+Choose JSON from the dropdown.
+
+Add the updated movie data. For example:
+
+json
+Copy
+Edit
+{
+    "title": "Inception 2",
+    "director": "Christopher Nolan",
+    "year": 2022,
+    "genre": "Sci-Fi"
+}
+Click Send.
+
+You should receive the updated movie object in the response.
+
+5. Test DELETE /movies/:id — Delete a movie
+In Postman, set the request method to DELETE.
+
+In the URL field, enter:
+
+bash
+Copy
+Edit
+http://localhost:3000/movies/<movie_id>
+Replace <movie_id> with the ID of the movie you want to delete.
+
+Click Send.
+
+You should receive a response confirming that the movie has been deleted:
+
+json
+Copy
+Edit
+{
+    "message": "Movie deleted successfully"
+}
+Step 4: Troubleshooting
+If you encounter any issues during these steps, here are a few things to check:
+
+Server Not Running: If your server isn’t running or isn't accessible, make sure you start it by running node server.js in your project directory.
+
+Invalid JSON: Make sure the JSON in your POST and PUT requests is properly formatted.
+
+Missing Required Fields: If you're still seeing validation errors like "Movie validation failed", ensure that all required fields are included in the request body (e.g., year).
+
+Step 5: Test Book Endpoints (Optional)
+If you want to test book-related operations, replace /movies with /books in the URL, and follow the same steps as above for the book resource.
+
+For example:
+
+POST /books — Add a book
+
+GET /books — Get all books
+
+GET /books/:id — Get a book by ID
+
+PUT /books/:id — Update a book by ID
+
+DELETE /books/:id — Delete a book by ID
